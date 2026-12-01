@@ -20,14 +20,15 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
 - Sistema de capas: se mantiene el de la base (cada golpe quita capas; el dibujo de la casilla indica cuántas quedan). La tabla de "golpes por capa" queda como referencia visual.
 
 ## Cambiado en v0.5
-- 24 objetos nuevos con gráficos originales (primera versión, generados con `fanrom/tools/gen_mining_sprites.py`; vista previa en `fanrom/preview_excavacion_v1.png`):
+- 24 objetos nuevos con gráficos originales (versión 2, generados con `fanrom/tools/gen_mining_sprites_v2.py`; vista previa en `fanrom/preview_excavacion_v2.png`):
   - Piedras Alba, Noche y Día.
   - Fósiles Helix, Domo, Garra, Raíz y Ámbar Viejo (solo tras la Pokédex Nacional).
   - 16 Tablas (las de Gen 4; la Tabla Duende es de Gen 6).
 - Todos los nuevos van en la tabla de rareza "rara".
 
 ## Pendiente
-- [ ] Pulir los gráficos.
+- [x] Gráficos v2: iluminación, rampas de color, tramado, emblema por tipo en las Tablas.
+- [ ] Rediseñar Cráneo y Coraza en el mismo estilo (son de la base, origen sin verificar).
 - [ ] 4 Esferas: crear los objetos (no existen en la base) y sus gráficos.
 - [ ] Ajustar rarezas (hoy las Tablas son 16 de 41 objetos raros).
 - [ ] Cueva de prueba con 3 paredes brillantes en el mapa.

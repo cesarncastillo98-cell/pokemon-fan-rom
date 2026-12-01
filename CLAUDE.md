@@ -22,7 +22,7 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Evoluciones por intercambio: simples → `EVO_LEVEL 36`; con objeto → subir de nivel equipando el objeto (`EVO_LEVEL 0` + `IF_HOLD_ITEM`). Archivos `src/data/pokemon/species_info/gen_[1-4]_families.h`. Se conservan las alternativas `EVO_ITEM` de la base.
 - Tamaño de ROM: 80.66 % con Gen 1–9 → **54.50 %** con Gen 1–4 (30-nov-2026).
 
-- Excavación: martillo según diseño, sin repetidos, 24 objetos nuevos con gráficos propios, fósiles de Kanto/Hoenn tras la Pokédex Nacional. Ver `fanrom/FASE2_EXCAVACION.md`.
+- Excavación: martillo según diseño, sin repetidos, 24 objetos nuevos con gráficos propios, fósiles de Kanto/Hoenn tras la Pokédex Nacional. Generador: `fanrom/tools/gen_mining_sprites_v2.py`. Ver `fanrom/FASE2_EXCAVACION.md`.
 
 ## Pruebas
 - Pruebas propias: `test/fanrom.c` y `test/battle/fanrom_money.c`. Ejecutar `make check TESTS="fan-rom"`.
