@@ -370,6 +370,38 @@ rock_fossil('dome_fossil',  [(6, 10), (30, 1), (56, 6), (62, 34), (56, 56), (30,
 rock_fossil('claw_fossil',  [(6, 4), (46, 1), (62, 16), (61, 46), (44, 62), (10, 61), (1, 36)], claw_fossil, claw_grooves)
 rock_fossil('root_fossil',  [(12, 2), (52, 4), (62, 26), (60, 56), (28, 62), (3, 56), (1, 18)], root_fossil, root_grooves)
 old_amber('old_amber')
+
+# ---------------- Cráneo y Coraza (rediseño propio, reemplaza los de la base) ----------------
+def skull_fossil(d, s):
+    # cráneo de dinosaurio de perfil: bóveda gruesa a la izquierda, hocico a la derecha
+    d.ellipse([6 * s, 8 * s, 40 * s, 44 * s], fill=255)
+    d.polygon([(26 * s, 18 * s), (52 * s, 24 * s), (58 * s, 34 * s), (54 * s, 44 * s), (24 * s, 46 * s)], fill=255)
+    d.polygon([(22 * s, 42 * s), (52 * s, 44 * s), (48 * s, 52 * s), (24 * s, 54 * s)], fill=255)   # mandíbula
+
+def skull_grooves(d, s):
+    d.ellipse([28 * s, 24 * s, 38 * s, 33 * s], fill=255)            # cuenca del ojo
+    d.ellipse([50 * s, 30 * s, 53 * s, 33 * s], fill=255)            # fosa nasal
+    d.arc([10 * s, 12 * s, 36 * s, 40 * s], 150, 300, fill=255, width=s)   # contorno de la bóveda
+    d.line([(24 * s, 44 * s), (54 * s, 43 * s)], fill=255, width=s)  # línea de la boca
+    for x in (30, 36, 42, 48):                                        # dientes
+        d.polygon([(x * s, 43 * s), ((x + 3) * s, 43 * s), ((x + 1.5) * s, 47 * s)], fill=255)
+
+def armor_fossil(d, s):
+    # placa frontal tipo escudo con dos cuernos superiores
+    d.polygon([(6 * s, 6 * s), (18 * s, 14 * s), (32 * s, 10 * s), (46 * s, 14 * s), (58 * s, 6 * s),
+               (56 * s, 30 * s), (46 * s, 50 * s), (32 * s, 58 * s), (18 * s, 50 * s), (8 * s, 30 * s)], fill=255)
+
+def armor_grooves(d, s):
+    # escamas: tres filas de placas
+    d.line([(10 * s, 24 * s), (32 * s, 19 * s), (54 * s, 24 * s)], fill=255, width=s)
+    d.line([(12 * s, 36 * s), (32 * s, 31 * s), (52 * s, 36 * s)], fill=255, width=s)
+    d.line([(20 * s, 47 * s), (32 * s, 43 * s), (44 * s, 47 * s)], fill=255, width=s)
+    for x in (21, 43):
+        d.line([(x * s, 13 * s), (x * s, 46 * s)], fill=255, width=s)
+    d.line([(32 * s, 11 * s), (32 * s, 56 * s)], fill=255, width=s)
+
+rock_fossil('skull_fossil', [(8, 6), (38, 1), (60, 12), (62, 40), (50, 62), (18, 62), (2, 44), (2, 18)], skull_fossil, skull_grooves)
+rock_fossil('armor_fossil', [(4, 8), (30, 0), (58, 6), (63, 34), (52, 62), (12, 62), (1, 36)], armor_fossil, armor_grooves)
 for n, col in PLATES.items():
     plate(n, col)
 

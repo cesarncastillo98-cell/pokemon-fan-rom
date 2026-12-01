@@ -28,7 +28,8 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
 
 ## Pendiente
 - [x] Gráficos estilo GBA: rampas de 3–5 tonos, sombreado en bandas limpias sin tramado, contornos oscuros, grabados nítidos, emblema por tipo en las Tablas.
-- [ ] Rediseñar Cráneo y Coraza en el mismo estilo (son de la base, origen sin verificar).
+- [x] Cráneo y Coraza rediseñados en estilo GBA (reemplazan los de la base).
+- [ ] Verificar el origen del resto de gráficos del minijuego que vienen de la base (otros objetos, piedras, interfaz).
 - [ ] 4 Esferas: crear los objetos (no existen en la base) y sus gráficos.
 - [ ] Ajustar rarezas (hoy las Tablas son 16 de 41 objetos raros).
 - [ ] Cueva de prueba con 3 paredes brillantes en el mapa.
