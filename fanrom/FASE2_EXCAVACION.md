@@ -36,6 +36,10 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
   - Poco común 30 %: Piedra Dura, Piedra Eterna, Revivir, Bola Férrea, rocas de clima, Refleluz, Trozo Estrella.
   - Raro 12 %: 9 piedras evolutivas, Piedra Oval, Revivir Máximo, Piedra Espíritu, 7 fósiles.
   - Muy raro 3 %: 16 Tablas.
-- [ ] Cueva de prueba con 3 paredes brillantes en el mapa.
+- [x] Cueva de prueba `MAP_FANROM_TEST_CAVE` (grupo Dungeons, reutiliza el diseño de la cámara de Steven en Cueva Granito): 3 paredes (roca), Coleccionista de Fragmentos (Hiker) y Comerciante de Esferas (Expert F). Generada con `fanrom/tools/gen_test_cave.py`. Las paredes reaparecen al volver a entrar al mapa (solo para pruebas).
+- [ ] Marcar las paredes con un destello en vez de una roca.
 - [ ] Verificar el origen de los gráficos del minijuego de la base (regla: sin assets extraídos de juegos comerciales).
-- [ ] NPCs de intercambio: 3 Fragmentos → MT/piedra; Esferas → objetos de Base Secreta.
+- [x] Intercambios aprobados e implementados (de momento en la cueva de prueba):
+  - Fragmentos: 3 del mismo color → Piedra Fuego/Agua/Trueno/Hoja; 1 de cada color → MT Trampa Rocas, luego Avalancha, luego Terremoto (una vez cada una; flags `FLAG_UNUSED_0x021`–`0x023`).
+  - MTs nuevas: Trampa Rocas (TM51) y Avalancha (TM52) añadidas a `include/constants/tms_hms.h`.
+  - Esferas: por color, 2/3/3/5/10 Esferas → cojín/ladrillo o planta/globo/póster o alfombra/tienda o muñeco; 5 de cada color → Glitter Mat.

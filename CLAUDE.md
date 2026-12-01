@@ -25,6 +25,9 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Excavación: martillo según diseño, sin repetidos, 24 objetos nuevos con gráficos propios, fósiles de Kanto/Hoenn tras la Pokédex Nacional. Generador: `fanrom/tools/gen_mining_sprites_gba.py` (estilo GBA, el vigente). Ver `fanrom/FASE2_EXCAVACION.md`.
 - Esferas Roja/Azul/Verde/Amarilla: objetos nuevos `ITEM_*_SPHERE` (874–877), precio 0 (no se venden), solo para intercambios; salen como objetos comunes en la excavación. Gráficos: `fanrom/tools/gen_spheres.py`.
 
+- MTs nuevas: Trampa Rocas (TM51) y Avalancha (TM52) en `include/constants/tms_hms.h`.
+- Mapa de prueba `MAP_FANROM_TEST_CAVE` con paredes de excavación y NPCs de intercambio (`fanrom/tools/gen_test_cave.py`). Acceso: menú de depuración → warp.
+
 ## Pruebas
 - Pruebas propias: `test/fanrom.c` y `test/battle/fanrom_money.c`. Ejecutar `make check TESTS="fan-rom"`.
 - Suite completa (30-nov-2026): 5662 PASS, 1 FAIL esperado (`test/save.c` "SaveBlock1 is backwards compatible": el tamaño del guardado cambia al desactivar generaciones; partidas de la base original no son compatibles).
