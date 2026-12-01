@@ -671,6 +671,11 @@ static const enum MiningEntity sItemRarityTable_Common[] =
     MINING_ENTITY_BLUE_SHARD,
     MINING_ENTITY_YELLOW_SHARD,
     MINING_ENTITY_GREEN_SHARD,
+    // fan-rom: Esferas
+    MINING_ENTITY_RED_SPHERE,
+    MINING_ENTITY_BLUE_SPHERE,
+    MINING_ENTITY_GREEN_SPHERE,
+    MINING_ENTITY_YELLOW_SPHERE,
 };
 
 static const enum MiningEntity sItemRarityTable_Uncommon[] =

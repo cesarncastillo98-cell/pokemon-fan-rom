@@ -72,3 +72,14 @@ TEST("fan-rom: el Buscapelea se entrega al iniciar partida nueva")
     EXPECT(CheckBagHasItem(ITEM_VS_SEEKER, 1));
 }
 
+
+TEST("fan-rom: las Esferas existen y no se pueden vender")
+{
+    enum Item item = ITEM_NONE;
+    PARAMETRIZE { item = ITEM_RED_SPHERE; }
+    PARAMETRIZE { item = ITEM_BLUE_SPHERE; }
+    PARAMETRIZE { item = ITEM_GREEN_SPHERE; }
+    PARAMETRIZE { item = ITEM_YELLOW_SPHERE; }
+    EXPECT_EQ(GetItemPrice(item), 0);
+    EXPECT_EQ(GetItemPocket(item), POCKET_ITEMS);
+}

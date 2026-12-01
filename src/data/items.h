@@ -7307,6 +7307,75 @@ const struct ItemInfo gItemsInfo[] =
         .iconPalette = gItemIconPalette_Glimmoranite,
     },
 
+// fan-rom: Esferas del Subsuelo (solo para intercambios; no se venden)
+    [ITEM_RED_SPHERE] =
+    {
+        .name = ITEM_NAME("Red Sphere"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A red orb dug\n"
+            "from a wall. Only\n"
+            "good for trading."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SHARD,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Sphere,
+        .iconPalette = gItemIconPalette_RedSphere,
+    },
+
+    [ITEM_BLUE_SPHERE] =
+    {
+        .name = ITEM_NAME("Blue Sphere"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A blue orb dug\n"
+            "from a wall. Only\n"
+            "good for trading."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SHARD,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Sphere,
+        .iconPalette = gItemIconPalette_BlueSphere,
+    },
+
+    [ITEM_GREEN_SPHERE] =
+    {
+        .name = ITEM_NAME("Green Sphere"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A green orb dug\n"
+            "from a wall. Only\n"
+            "good for trading."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SHARD,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Sphere,
+        .iconPalette = gItemIconPalette_GreenSphere,
+    },
+
+    [ITEM_YELLOW_SPHERE] =
+    {
+        .name = ITEM_NAME("Yellow Sphere"),
+        .price = 0,
+        .description = COMPOUND_STRING(
+            "A yellow orb dug\n"
+            "from a wall. Only\n"
+            "good for trading."),
+        .pocket = POCKET_ITEMS,
+        .sortType = ITEM_TYPE_SHARD,
+        .type = ITEM_USE_BAG_MENU,
+        .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
+        .flingPower = 30,
+        .iconPic = gItemIcon_Sphere,
+        .iconPalette = gItemIconPalette_YellowSphere,
+    },
+
 // Gems
 #if I_PRICE >= GEN_9
     #define GEM_PRICE 15000

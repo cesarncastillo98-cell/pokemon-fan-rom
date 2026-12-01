@@ -1052,6 +1052,12 @@ enum __attribute__((packed)) Item
     ITEM_TATSUGIRINITE = 872,
     ITEM_GLIMMORANITE = 873,
 
+// fan-rom: Esferas del Subsuelo (solo para intercambios)
+    ITEM_RED_SPHERE = 874,
+    ITEM_BLUE_SPHERE = 875,
+    ITEM_GREEN_SPHERE = 876,
+    ITEM_YELLOW_SPHERE = 877,
+
     ITEMS_COUNT,
     ITEM_FIELD_ARROW = ITEMS_COUNT,
 };

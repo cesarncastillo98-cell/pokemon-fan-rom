@@ -352,6 +352,12 @@ const u32 gItemIcon_ShoalShell[] = INCGFX_U32("graphics/items/icons/shoal_shell.
 const u16 gItemIconPalette_Shell[] = INCGFX_U16("graphics/items/icon_palettes/shell.pal", ".gbapal");
 
 const u32 gItemIcon_Shard[] = INCGFX_U32("graphics/items/icons/shard.png", ".4bpp.smol");
+// fan-rom: Esferas
+const u32 gItemIcon_Sphere[] = INCGFX_U32("graphics/items/icons/sphere.png", ".4bpp.smol");
+const u16 gItemIconPalette_RedSphere[] = INCGFX_U16("graphics/items/icon_palettes/red_sphere.pal", ".gbapal");
+const u16 gItemIconPalette_BlueSphere[] = INCGFX_U16("graphics/items/icon_palettes/blue_sphere.pal", ".gbapal");
+const u16 gItemIconPalette_GreenSphere[] = INCGFX_U16("graphics/items/icon_palettes/green_sphere.pal", ".gbapal");
+const u16 gItemIconPalette_YellowSphere[] = INCGFX_U16("graphics/items/icon_palettes/yellow_sphere.pal", ".gbapal");
 const u16 gItemIconPalette_RedShard[] = INCGFX_U16("graphics/items/icon_palettes/red_shard.pal", ".gbapal");
 
 const u16 gItemIconPalette_BlueShard[] = INCGFX_U16("graphics/items/icon_palettes/blue_shard.pal", ".gbapal");

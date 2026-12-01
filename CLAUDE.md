@@ -23,6 +23,7 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Tamaño de ROM: 80.66 % con Gen 1–9 → **54.50 %** con Gen 1–4 (30-nov-2026).
 
 - Excavación: martillo según diseño, sin repetidos, 24 objetos nuevos con gráficos propios, fósiles de Kanto/Hoenn tras la Pokédex Nacional. Generador: `fanrom/tools/gen_mining_sprites_gba.py` (estilo GBA, el vigente). Ver `fanrom/FASE2_EXCAVACION.md`.
+- Esferas Roja/Azul/Verde/Amarilla: objetos nuevos `ITEM_*_SPHERE` (874–877), precio 0 (no se venden), solo para intercambios; salen como objetos comunes en la excavación. Gráficos: `fanrom/tools/gen_spheres.py`.
 
 ## Pruebas
 - Pruebas propias: `test/fanrom.c` y `test/battle/fanrom_money.c`. Ejecutar `make check TESTS="fan-rom"`.

@@ -299,6 +299,30 @@
             "label": "ItemIronPlate",
             "item": "ITEM_IRON_PLATE",
             "path": "./graphics/mining_minigame/items/iron_plate.png"
+        },
+        {
+            "id": "RED_SPHERE",
+            "label": "ItemRedSphere",
+            "item": "ITEM_RED_SPHERE",
+            "path": "./graphics/mining_minigame/items/red_sphere.png"
+        },
+        {
+            "id": "BLUE_SPHERE",
+            "label": "ItemBlueSphere",
+            "item": "ITEM_BLUE_SPHERE",
+            "path": "./graphics/mining_minigame/items/blue_sphere.png"
+        },
+        {
+            "id": "GREEN_SPHERE",
+            "label": "ItemGreenSphere",
+            "item": "ITEM_GREEN_SPHERE",
+            "path": "./graphics/mining_minigame/items/green_sphere.png"
+        },
+        {
+            "id": "YELLOW_SPHERE",
+            "label": "ItemYellowSphere",
+            "item": "ITEM_YELLOW_SPHERE",
+            "path": "./graphics/mining_minigame/items/yellow_sphere.png"
         }
     ],
     "stones": [
