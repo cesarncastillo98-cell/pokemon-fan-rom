@@ -18,7 +18,9 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Dinero por Pokémon salvaje derrotado: nivel × `FANROM_WILD_MONEY_PER_LEVEL` (`include/config/fanrom.h`); cambios en `src/battle_main.c` y `Cmd_getmoneyreward`.
 - Reloj HH:MM al abrir el menú: `ShowClockWindow` en `src/start_menu.c`, toggle `FANROM_START_MENU_CLOCK`.
 - Configuración propia del proyecto: `include/config/fanrom.h`.
-- Tamaño de ROM con todas las generaciones activas: 80.66 % de 32 MB (30-nov-2026).
+- Generaciones 5–9 desactivadas en `include/config/species_enabled.h` (solo 493 especies).
+- Evoluciones por intercambio: simples → `EVO_LEVEL 36`; con objeto → subir de nivel equipando el objeto (`EVO_LEVEL 0` + `IF_HOLD_ITEM`). Archivos `src/data/pokemon/species_info/gen_[1-4]_families.h`. Se conservan las alternativas `EVO_ITEM` de la base.
+- Tamaño de ROM: 80.66 % con Gen 1–9 → **54.50 %** con Gen 1–4 (30-nov-2026).
 
 ## Ya disponible en la base (por activar o ajustar)
 - Minijuego de excavación: `src/mining_minigame.c`, `include/config/mining_minigame.h`.
