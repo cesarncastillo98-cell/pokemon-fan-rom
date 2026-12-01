@@ -14,7 +14,11 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 
 ## Registro de cambios del proyecto
 - Shiny: `SHINY_ODDS 65` en `include/constants/pokemon.h` (≈1/1008).
-- Tamaño de ROM con todas las generaciones activas: 80.65 % de 32 MB (30-nov-2026).
+- Buscapelea activado: `I_VS_SEEKER_CHARGING = FLAG_UNUSED_0x020`; se entrega provisionalmente al iniciar partida (`src/new_game.c`).
+- Dinero por Pokémon salvaje derrotado: nivel × `FANROM_WILD_MONEY_PER_LEVEL` (`include/config/fanrom.h`); cambios en `src/battle_main.c` y `Cmd_getmoneyreward`.
+- Reloj HH:MM al abrir el menú: `ShowClockWindow` en `src/start_menu.c`, toggle `FANROM_START_MENU_CLOCK`.
+- Configuración propia del proyecto: `include/config/fanrom.h`.
+- Tamaño de ROM con todas las generaciones activas: 80.66 % de 32 MB (30-nov-2026).
 
 ## Ya disponible en la base (por activar o ajustar)
 - Minijuego de excavación: `src/mining_minigame.c`, `include/config/mining_minigame.h`.

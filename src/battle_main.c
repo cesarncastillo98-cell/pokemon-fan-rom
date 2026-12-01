@@ -5113,6 +5113,11 @@ static void HandleEndTurn_BattleWon(void)
             break;
         }
     }
+    else if (!HasAnyBattleFlags(BATTLE_TYPE_FRONTIER))
+    {
+        // fan-rom: los combates salvajes ganados también dan dinero
+        gBattlescriptCurrInstr = BattleScript_LocalBattleWonReward;
+    }
     else
     {
         gBattlescriptCurrInstr = BattleScript_PayDayMoneyAndPickUpItems;

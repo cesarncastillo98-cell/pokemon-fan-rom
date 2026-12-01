@@ -37,6 +37,7 @@
 #include "script.h"
 #include "sound.h"
 #include "start_menu.h"
+#include "rtc.h"
 #include "strings.h"
 #include "string_util.h"
 #include "task.h"
@@ -85,6 +86,8 @@ COMMON_DATA bool8 (*gMenuCallback)(void) = NULL;
 
 // EWRAM
 EWRAM_DATA static u8 sSafariBallsWindowId = 0;
+EWRAM_DATA static u8 sClockWindowId = 0; // fan-rom
+EWRAM_DATA static bool8 sClockWindowShown = FALSE; // fan-rom
 EWRAM_DATA static u8 sBattlePyramidFloorWindowId = 0;
 EWRAM_DATA static u8 sStartMenuCursorPos = 0;
 EWRAM_DATA static u8 sNumStartMenuActions = 0;
@@ -151,6 +154,17 @@ static const struct WindowTemplate sWindowTemplate_SafariBalls = {
     .tilemapTop = 1,
     .width = 9,
     .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x8
+};
+
+// fan-rom: ventana del reloj en el menú de inicio
+static const struct WindowTemplate sWindowTemplate_Clock = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 6,
+    .height = 2,
     .paletteNum = 15,
     .baseBlock = 0x8
 };
@@ -442,6 +456,25 @@ static void ShowSafariBallsWindow(void)
     CopyWindowToVram(sSafariBallsWindowId, COPYWIN_GFX);
 }
 
+// fan-rom: muestra la hora del juego (HH:MM) al abrir el menú
+static void ShowClockWindow(void)
+{
+    u8 *ptr;
+
+    RtcCalcLocalTime();
+    sClockWindowId = AddWindow(&sWindowTemplate_Clock);
+    sClockWindowShown = TRUE;
+    PutWindowTilemap(sClockWindowId);
+    DrawStdWindowFrame(sClockWindowId, FALSE);
+
+    ptr = ConvertIntToDecimalStringN(gStringVar4, gLocalTime.hours, STR_CONV_MODE_LEADING_ZEROS, 2);
+    *ptr++ = CHAR_COLON;
+    ConvertIntToDecimalStringN(ptr, gLocalTime.minutes, STR_CONV_MODE_LEADING_ZEROS, 2);
+
+    AddTextPrinterParameterized(sClockWindowId, FONT_NORMAL, gStringVar4, 4, 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(sClockWindowId, COPYWIN_GFX);
+}
+
 static void ShowPyramidFloorWindow(void)
 {
     if (gSaveBlock2Ptr->frontier.curChallengeBattleNum == FRONTIER_STAGES_PER_CHALLENGE)
@@ -459,6 +492,13 @@ static void ShowPyramidFloorWindow(void)
 
 static void RemoveExtraStartMenuWindows(void)
 {
+    if (sClockWindowShown)
+    {
+        ClearStdWindowAndFrameToTransparent(sClockWindowId, FALSE);
+        CopyWindowToVram(sClockWindowId, COPYWIN_GFX);
+        RemoveWindow(sClockWindowId);
+        sClockWindowShown = FALSE;
+    }
     if (GetSafariZoneFlag())
     {
         ClearStdWindowAndFrameToTransparent(sSafariBallsWindowId, FALSE);
@@ -527,6 +567,8 @@ static bool32 InitStartMenuStep(void)
             ShowSafariBallsWindow();
         if (CurrentBattlePyramidLocation() != PYRAMID_LOCATION_NONE)
             ShowPyramidFloorWindow();
+        else if (FANROM_START_MENU_CLOCK && !GetSafariZoneFlag())
+            ShowClockWindow();
         sInitStartMenuData[0]++;
         break;
     case 4:

@@ -3596,7 +3596,16 @@ static void Cmd_getmoneyreward(void)
     u32 money;
     u8 sPartyLevel = 1;
 
-    if (gBattleOutcome == B_OUTCOME_WON)
+    if (gBattleOutcome == B_OUTCOME_WON && !IsTrainerBattle())
+    {
+        // fan-rom: dinero por Pokémon salvaje derrotado = nivel * FANROM_WILD_MONEY_PER_LEVEL
+        money = gBattleMons[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)].level;
+        if (IsDoubleBattle())
+            money += gBattleMons[GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT)].level;
+        money *= FANROM_WILD_MONEY_PER_LEVEL * gBattleStruct->moneyMultiplier;
+        AddMoney(&gSaveBlock1Ptr->money, money);
+    }
+    else if (gBattleOutcome == B_OUTCOME_WON)
     {
         money = GetTrainerMoneyToGive(TRAINER_BATTLE_PARAM.opponentA);
         if (HasAnyBattleFlags(BATTLE_TYPE_TWO_OPPONENTS))

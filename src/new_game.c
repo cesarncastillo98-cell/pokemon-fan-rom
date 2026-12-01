@@ -203,6 +203,8 @@ void NewGameInitData(void)
     gSaveBlock1Ptr->registeredItem = ITEM_NONE;
     ClearBag();
     NewGameInitPCItems();
+    // fan-rom: Buscapelea provisional desde el inicio (solo funciona con 5+ medallas). Mover a un evento de historia más adelante.
+    AddBagItem(ITEM_VS_SEEKER, 1);
     ClearPokeblocks();
     ClearDecorationInventories();
     InitEasyChatPhrases();
