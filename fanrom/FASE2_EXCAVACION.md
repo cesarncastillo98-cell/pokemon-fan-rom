@@ -16,14 +16,20 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
 - Martillo: 2 capas en la casilla golpeada y en sus 8 vecinas (`FANROM_MINING_HAMMER_LAYERS`). Antes: centro 4, laterales 2, diagonales 1.
 - Sin objetos repetidos en la misma pared.
 
+## Decisiones
+- Sistema de capas: se mantiene el de la base (cada golpe quita capas; el dibujo de la casilla indica cuántas quedan). La tabla de "golpes por capa" queda como referencia visual.
+
+## Cambiado en v0.5
+- 24 objetos nuevos con gráficos originales (primera versión, generados con `fanrom/tools/gen_mining_sprites.py`; vista previa en `fanrom/preview_excavacion_v1.png`):
+  - Piedras Alba, Noche y Día.
+  - Fósiles Helix, Domo, Garra, Raíz y Ámbar Viejo (solo tras la Pokédex Nacional).
+  - 16 Tablas (las de Gen 4; la Tabla Duende es de Gen 6).
+- Todos los nuevos van en la tabla de rareza "rara".
+
 ## Pendiente
-- [ ] Definir la tabla de capas (ver pregunta abierta).
-- [ ] Gráficos nuevos (cada uno: PNG + forma en casillas en `src/data/mining_minigame/object_tables.json`):
-  - Fósiles: Helix, Domo, Garra, Raíz, Ámbar Viejo (solo tras la Pokédex Nacional).
-  - Piedras: Día, Noche, Alba.
-  - 18 Tablas.
-  - 4 Esferas (además hay que crear los objetos; no existen en la base).
-- [ ] Bloquear fósiles de Kanto/Hoenn hasta tener la Pokédex Nacional.
+- [ ] Pulir los gráficos.
+- [ ] 4 Esferas: crear los objetos (no existen en la base) y sus gráficos.
+- [ ] Ajustar rarezas (hoy las Tablas son 16 de 41 objetos raros).
 - [ ] Cueva de prueba con 3 paredes brillantes en el mapa.
 - [ ] Verificar el origen de los gráficos del minijuego de la base (regla: sin assets extraídos de juegos comerciales).
 - [ ] NPCs de intercambio: 3 Fragmentos → MT/piedra; Esferas → objetos de Base Secreta.

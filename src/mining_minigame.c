@@ -2,6 +2,7 @@
 #include "gba/types.h"
 #include "gba/defines.h"
 #include "global.h"
+#include "event_data.h"
 #include "main.h"
 #include "bg.h"
 #include "text_window.h"
@@ -699,7 +700,48 @@ static const enum MiningEntity sItemRarityTable_Rare[] =
     MINING_ENTITY_ODD_KEY_STONE,
     MINING_ENTITY_SKULL_FOSSIL,
     MINING_ENTITY_ARMOR_FOSSIL,
+    // fan-rom
+    MINING_ENTITY_DAWN_STONE,
+    MINING_ENTITY_DUSK_STONE,
+    MINING_ENTITY_SHINY_STONE,
+    MINING_ENTITY_HELIX_FOSSIL,
+    MINING_ENTITY_DOME_FOSSIL,
+    MINING_ENTITY_CLAW_FOSSIL,
+    MINING_ENTITY_ROOT_FOSSIL,
+    MINING_ENTITY_OLD_AMBER,
+    MINING_ENTITY_FLAME_PLATE,
+    MINING_ENTITY_SPLASH_PLATE,
+    MINING_ENTITY_ZAP_PLATE,
+    MINING_ENTITY_MEADOW_PLATE,
+    MINING_ENTITY_ICICLE_PLATE,
+    MINING_ENTITY_FIST_PLATE,
+    MINING_ENTITY_TOXIC_PLATE,
+    MINING_ENTITY_EARTH_PLATE,
+    MINING_ENTITY_SKY_PLATE,
+    MINING_ENTITY_MIND_PLATE,
+    MINING_ENTITY_INSECT_PLATE,
+    MINING_ENTITY_STONE_PLATE,
+    MINING_ENTITY_SPOOKY_PLATE,
+    MINING_ENTITY_DRACO_PLATE,
+    MINING_ENTITY_DREAD_PLATE,
+    MINING_ENTITY_IRON_PLATE,
 };
+
+// fan-rom: fósiles de Kanto/Hoenn solo después de obtener la Pokédex Nacional
+static bool32 IsMiningEntityAvailable(enum MiningEntity miningEntity)
+{
+    switch (miningEntity)
+    {
+    case MINING_ENTITY_HELIX_FOSSIL:
+    case MINING_ENTITY_DOME_FOSSIL:
+    case MINING_ENTITY_CLAW_FOSSIL:
+    case MINING_ENTITY_ROOT_FOSSIL:
+    case MINING_ENTITY_OLD_AMBER:
+        return IsNationalPokedexEnabled();
+    default:
+        return TRUE;
+    }
+}
 
 static u32 MiningUtil_GetTotalTileAmount(enum MiningEntity miningEntity)
 {
@@ -1208,7 +1250,7 @@ static void InitItemsIfSelected(u32 buriedItemIndex)
             do
             {
                 miningEntity = GetRandomMiningItem();
-                duplicate = FALSE;
+                duplicate = !IsMiningEntityAvailable(miningEntity);
                 for (j = 0; j < buriedItemIndex; j++)
                 {
                     if (sMiningUiState->buriedItems[j].isSelected

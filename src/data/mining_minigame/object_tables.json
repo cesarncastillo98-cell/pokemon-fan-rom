@@ -155,6 +155,150 @@
             "label": "ItemArmorFossil",
             "item": "ITEM_ARMOR_FOSSIL",
             "path": "./graphics/mining_minigame/items/armor_fossil.png"
+        },
+        {
+            "id": "DAWN_STONE",
+            "label": "ItemDawnStone",
+            "item": "ITEM_DAWN_STONE",
+            "path": "./graphics/mining_minigame/items/dawn_stone.png"
+        },
+        {
+            "id": "DUSK_STONE",
+            "label": "ItemDuskStone",
+            "item": "ITEM_DUSK_STONE",
+            "path": "./graphics/mining_minigame/items/dusk_stone.png"
+        },
+        {
+            "id": "SHINY_STONE",
+            "label": "ItemShinyStone",
+            "item": "ITEM_SHINY_STONE",
+            "path": "./graphics/mining_minigame/items/shiny_stone.png"
+        },
+        {
+            "id": "HELIX_FOSSIL",
+            "label": "ItemHelixFossil",
+            "item": "ITEM_HELIX_FOSSIL",
+            "path": "./graphics/mining_minigame/items/helix_fossil.png"
+        },
+        {
+            "id": "DOME_FOSSIL",
+            "label": "ItemDomeFossil",
+            "item": "ITEM_DOME_FOSSIL",
+            "path": "./graphics/mining_minigame/items/dome_fossil.png"
+        },
+        {
+            "id": "CLAW_FOSSIL",
+            "label": "ItemClawFossil",
+            "item": "ITEM_CLAW_FOSSIL",
+            "path": "./graphics/mining_minigame/items/claw_fossil.png"
+        },
+        {
+            "id": "ROOT_FOSSIL",
+            "label": "ItemRootFossil",
+            "item": "ITEM_ROOT_FOSSIL",
+            "path": "./graphics/mining_minigame/items/root_fossil.png"
+        },
+        {
+            "id": "OLD_AMBER",
+            "label": "ItemOldAmber",
+            "item": "ITEM_OLD_AMBER",
+            "path": "./graphics/mining_minigame/items/old_amber.png"
+        },
+        {
+            "id": "FLAME_PLATE",
+            "label": "ItemFlamePlate",
+            "item": "ITEM_FLAME_PLATE",
+            "path": "./graphics/mining_minigame/items/flame_plate.png"
+        },
+        {
+            "id": "SPLASH_PLATE",
+            "label": "ItemSplashPlate",
+            "item": "ITEM_SPLASH_PLATE",
+            "path": "./graphics/mining_minigame/items/splash_plate.png"
+        },
+        {
+            "id": "ZAP_PLATE",
+            "label": "ItemZapPlate",
+            "item": "ITEM_ZAP_PLATE",
+            "path": "./graphics/mining_minigame/items/zap_plate.png"
+        },
+        {
+            "id": "MEADOW_PLATE",
+            "label": "ItemMeadowPlate",
+            "item": "ITEM_MEADOW_PLATE",
+            "path": "./graphics/mining_minigame/items/meadow_plate.png"
+        },
+        {
+            "id": "ICICLE_PLATE",
+            "label": "ItemIciclePlate",
+            "item": "ITEM_ICICLE_PLATE",
+            "path": "./graphics/mining_minigame/items/icicle_plate.png"
+        },
+        {
+            "id": "FIST_PLATE",
+            "label": "ItemFistPlate",
+            "item": "ITEM_FIST_PLATE",
+            "path": "./graphics/mining_minigame/items/fist_plate.png"
+        },
+        {
+            "id": "TOXIC_PLATE",
+            "label": "ItemToxicPlate",
+            "item": "ITEM_TOXIC_PLATE",
+            "path": "./graphics/mining_minigame/items/toxic_plate.png"
+        },
+        {
+            "id": "EARTH_PLATE",
+            "label": "ItemEarthPlate",
+            "item": "ITEM_EARTH_PLATE",
+            "path": "./graphics/mining_minigame/items/earth_plate.png"
+        },
+        {
+            "id": "SKY_PLATE",
+            "label": "ItemSkyPlate",
+            "item": "ITEM_SKY_PLATE",
+            "path": "./graphics/mining_minigame/items/sky_plate.png"
+        },
+        {
+            "id": "MIND_PLATE",
+            "label": "ItemMindPlate",
+            "item": "ITEM_MIND_PLATE",
+            "path": "./graphics/mining_minigame/items/mind_plate.png"
+        },
+        {
+            "id": "INSECT_PLATE",
+            "label": "ItemInsectPlate",
+            "item": "ITEM_INSECT_PLATE",
+            "path": "./graphics/mining_minigame/items/insect_plate.png"
+        },
+        {
+            "id": "STONE_PLATE",
+            "label": "ItemStonePlate",
+            "item": "ITEM_STONE_PLATE",
+            "path": "./graphics/mining_minigame/items/stone_plate.png"
+        },
+        {
+            "id": "SPOOKY_PLATE",
+            "label": "ItemSpookyPlate",
+            "item": "ITEM_SPOOKY_PLATE",
+            "path": "./graphics/mining_minigame/items/spooky_plate.png"
+        },
+        {
+            "id": "DRACO_PLATE",
+            "label": "ItemDracoPlate",
+            "item": "ITEM_DRACO_PLATE",
+            "path": "./graphics/mining_minigame/items/draco_plate.png"
+        },
+        {
+            "id": "DREAD_PLATE",
+            "label": "ItemDreadPlate",
+            "item": "ITEM_DREAD_PLATE",
+            "path": "./graphics/mining_minigame/items/dread_plate.png"
+        },
+        {
+            "id": "IRON_PLATE",
+            "label": "ItemIronPlate",
+            "item": "ITEM_IRON_PLATE",
+            "path": "./graphics/mining_minigame/items/iron_plate.png"
         }
     ],
     "stones": [
