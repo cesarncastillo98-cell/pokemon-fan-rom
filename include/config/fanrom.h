@@ -15,4 +15,11 @@
 // (El pico rompe 2 en la golpeada y 1 en las 4 adyacentes, como en la base.)
 #define FANROM_MINING_HAMMER_LAYERS   2
 
+// Excavación: probabilidad (de 100) de cada rareza por objeto enterrado. Lo que sobra es "muy raro" (Tablas).
+// Común: Fragmentos, Esferas, Escama Corazón. Poco común: rocas de clima, Piedra Dura/Eterna, Revivir...
+// Raro: piedras evolutivas, fósiles, Revivir Máximo. Muy raro: las 16 Tablas.
+#define FANROM_MINING_CHANCE_COMMON     55
+#define FANROM_MINING_CHANCE_UNCOMMON   30
+#define FANROM_MINING_CHANCE_RARE       12
+
 #endif // GUARD_CONFIG_FANROM_H

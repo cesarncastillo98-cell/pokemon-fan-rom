@@ -210,6 +210,7 @@ enum ItemRarity
     RARITY_COMMON,
     RARITY_UNCOMMON,
     RARITY_RARE,
+    RARITY_VERY_RARE,   // fan-rom
 };
 
 #define BLUE_BUTTON     0
@@ -664,56 +665,59 @@ static const struct SpriteTemplate sSpriteHitPickaxe =
 #include "data/mining_minigame/objects.h"
 #include "data/mining_minigame/tile_data.h"
 
+// fan-rom: rarezas reorganizadas (ver fanrom/FASE2_EXCAVACION.md). Probabilidades en include/config/fanrom.h
 static const enum MiningEntity sItemRarityTable_Common[] =
 {
-    MINING_ENTITY_HEART_SCALE,
     MINING_ENTITY_RED_SHARD,
     MINING_ENTITY_BLUE_SHARD,
     MINING_ENTITY_YELLOW_SHARD,
     MINING_ENTITY_GREEN_SHARD,
-    // fan-rom: Esferas
     MINING_ENTITY_RED_SPHERE,
     MINING_ENTITY_BLUE_SPHERE,
     MINING_ENTITY_GREEN_SPHERE,
     MINING_ENTITY_YELLOW_SPHERE,
+    MINING_ENTITY_HEART_SCALE,
 };
 
 static const enum MiningEntity sItemRarityTable_Uncommon[] =
 {
-    MINING_ENTITY_IRON_BALL,
     MINING_ENTITY_HARD_STONE,
-    MINING_ENTITY_REVIVE,
     MINING_ENTITY_EVER_STONE,
+    MINING_ENTITY_REVIVE,
+    MINING_ENTITY_IRON_BALL,
+    MINING_ENTITY_DAMP_ROCK,
+    MINING_ENTITY_HEAT_ROCK,
+    MINING_ENTITY_ICY_ROCK,
+    MINING_ENTITY_SMOOTH_ROCK,
+    MINING_ENTITY_LIGHT_CLAY,
+    MINING_ENTITY_STAR_PIECE,
 };
 
 static const enum MiningEntity sItemRarityTable_Rare[] =
 {
-    MINING_ENTITY_STAR_PIECE,
-    MINING_ENTITY_DAMP_ROCK,
-    MINING_ENTITY_HEAT_ROCK,
-    MINING_ENTITY_REVIVE_MAX,
-    MINING_ENTITY_OVAL_STONE,
-    MINING_ENTITY_LIGHT_CLAY,
-    MINING_ENTITY_ICY_ROCK,
-    MINING_ENTITY_SMOOTH_ROCK,
-    MINING_ENTITY_LEAF_STONE,
     MINING_ENTITY_FIRE_STONE,
     MINING_ENTITY_WATER_STONE,
     MINING_ENTITY_THUNDER_STONE,
+    MINING_ENTITY_LEAF_STONE,
     MINING_ENTITY_MOON_STONE,
     MINING_ENTITY_SUN_STONE,
-    MINING_ENTITY_ODD_KEY_STONE,
-    MINING_ENTITY_SKULL_FOSSIL,
-    MINING_ENTITY_ARMOR_FOSSIL,
-    // fan-rom
     MINING_ENTITY_DAWN_STONE,
     MINING_ENTITY_DUSK_STONE,
     MINING_ENTITY_SHINY_STONE,
+    MINING_ENTITY_OVAL_STONE,
+    MINING_ENTITY_REVIVE_MAX,
+    MINING_ENTITY_ODD_KEY_STONE,
+    MINING_ENTITY_SKULL_FOSSIL,
+    MINING_ENTITY_ARMOR_FOSSIL,
     MINING_ENTITY_HELIX_FOSSIL,
     MINING_ENTITY_DOME_FOSSIL,
     MINING_ENTITY_CLAW_FOSSIL,
     MINING_ENTITY_ROOT_FOSSIL,
     MINING_ENTITY_OLD_AMBER,
+};
+
+static const enum MiningEntity sItemRarityTable_VeryRare[] =
+{
     MINING_ENTITY_FLAME_PLATE,
     MINING_ENTITY_SPLASH_PLATE,
     MINING_ENTITY_ZAP_PLATE,
@@ -1194,16 +1198,18 @@ static void ClearItemMap(void)
 static enum MiningEntity GetRandomMiningItem(void)
 {
     u32 index;
-    u32 rnd = Random() % 7;
+    u32 rnd = Random() % 100;
     enum ItemRarity rarity;
     enum MiningEntity itemId = MINING_ENTITY_NONE;
 
-    if (rnd < 4)
+    if (rnd < FANROM_MINING_CHANCE_COMMON)
         rarity = RARITY_COMMON;
-    else if (rnd < 6)
+    else if (rnd < FANROM_MINING_CHANCE_COMMON + FANROM_MINING_CHANCE_UNCOMMON)
         rarity = RARITY_UNCOMMON;
-    else
+    else if (rnd < FANROM_MINING_CHANCE_COMMON + FANROM_MINING_CHANCE_UNCOMMON + FANROM_MINING_CHANCE_RARE)
         rarity = RARITY_RARE;
+    else
+        rarity = RARITY_VERY_RARE;
 
     switch (rarity)
     {
@@ -1218,6 +1224,10 @@ static enum MiningEntity GetRandomMiningItem(void)
     case RARITY_RARE:
         index = Random() % ARRAY_COUNT(sItemRarityTable_Rare);
         itemId = sItemRarityTable_Rare[index];
+        break;
+    case RARITY_VERY_RARE:
+        index = Random() % ARRAY_COUNT(sItemRarityTable_VeryRare);
+        itemId = sItemRarityTable_VeryRare[index];
         break;
     }
 

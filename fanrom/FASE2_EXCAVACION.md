@@ -31,7 +31,11 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
 - [x] Cráneo y Coraza rediseñados en estilo GBA (reemplazan los de la base).
 - [ ] Verificar el origen del resto de gráficos del minijuego que vienen de la base (otros objetos, piedras, interfaz).
 - [x] 4 Esferas creadas como objetos (precio 0, solo intercambio), con ícono de mochila y sprite de excavación propios. Rareza: común.
-- [ ] Ajustar rarezas (hoy las Tablas son 16 de 41 objetos raros).
+- [x] Rarezas (por objeto enterrado, configurables en `include/config/fanrom.h`):
+  - Común 55 %: 4 Fragmentos, 4 Esferas, Escama Corazón.
+  - Poco común 30 %: Piedra Dura, Piedra Eterna, Revivir, Bola Férrea, rocas de clima, Refleluz, Trozo Estrella.
+  - Raro 12 %: 9 piedras evolutivas, Piedra Oval, Revivir Máximo, Piedra Espíritu, 7 fósiles.
+  - Muy raro 3 %: 16 Tablas.
 - [ ] Cueva de prueba con 3 paredes brillantes en el mapa.
 - [ ] Verificar el origen de los gráficos del minijuego de la base (regla: sin assets extraídos de juegos comerciales).
 - [ ] NPCs de intercambio: 3 Fragmentos → MT/piedra; Esferas → objetos de Base Secreta.
