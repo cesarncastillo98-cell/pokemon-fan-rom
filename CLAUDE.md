@@ -22,6 +22,12 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Evoluciones por intercambio: simples → `EVO_LEVEL 36`; con objeto → subir de nivel equipando el objeto (`EVO_LEVEL 0` + `IF_HOLD_ITEM`). Archivos `src/data/pokemon/species_info/gen_[1-4]_families.h`. Se conservan las alternativas `EVO_ITEM` de la base.
 - Tamaño de ROM: 80.66 % con Gen 1–9 → **54.50 %** con Gen 1–4 (30-nov-2026).
 
+## Pruebas
+- Pruebas propias: `test/fanrom.c` y `test/battle/fanrom_money.c`. Ejecutar `make check TESTS="fan-rom"`.
+- Suite completa (30-nov-2026): 5662 PASS, 1 FAIL esperado (`test/save.c` "SaveBlock1 is backwards compatible": el tamaño del guardado cambia al desactivar generaciones; partidas de la base original no son compatibles).
+- El entorno de pruebas reactiva todas las especies (`include/config/test.h`).
+- Slowpoke: el orden de evoluciones se cambió para que Slowking (Roca del Rey) tenga prioridad sobre Slowbro.
+
 ## Ya disponible en la base (por activar o ajustar)
 - Minijuego de excavación: `src/mining_minigame.c`, `include/config/mining_minigame.h`.
 - Buscapelea: `I_VS_SEEKER_CHARGING` en `include/config/item.h` (ver `docs/tutorials/vs_seeker.md`).
