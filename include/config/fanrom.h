@@ -11,4 +11,8 @@
 // Muestra un reloj (hora del juego, HH:MM) al abrir el menú de inicio.
 #define FANROM_START_MENU_CLOCK       TRUE
 
+// Excavación: capas que rompe el martillo en la casilla golpeada y en sus 8 vecinas.
+// (El pico rompe 2 en la golpeada y 1 en las 4 adyacentes, como en la base.)
+#define FANROM_MINING_HAMMER_LAYERS   2
+
 #endif // GUARD_CONFIG_FANROM_H

@@ -1202,7 +1202,20 @@ static void InitItemsIfSelected(u32 buriedItemIndex)
         }
         else
         {
-            miningEntity = GetRandomMiningItem();
+            // fan-rom: sin objetos repetidos en la misma pared
+            u32 j, tries = 0;
+            bool32 duplicate;
+            do
+            {
+                miningEntity = GetRandomMiningItem();
+                duplicate = FALSE;
+                for (j = 0; j < buriedItemIndex; j++)
+                {
+                    if (sMiningUiState->buriedItems[j].isSelected
+                     && sMiningUiState->buriedItems[j].miningEntity == miningEntity)
+                        duplicate = TRUE;
+                }
+            } while (duplicate && ++tries < 32);
         }
         SetBuriedItemsId(buriedItemIndex, miningEntity);
         DoDrawRandomItem(buriedItemIndex + 1, miningEntity);
@@ -1975,29 +1988,32 @@ static bool32 Terrain_Pickaxe_OverwriteTiles(u16 *ptr)
     return TRUE;
 }
 
+// fan-rom: el martillo rompe FANROM_MINING_HAMMER_LAYERS capas en la casilla golpeada
+// y en sus 8 vecinas (incluidas diagonales). Ver fanrom/LINEAMIENTOS.md, sección 7.1.
 static void Terrain_Hammer_OverwriteTiles(u16 *ptr)
 {
-    bool32 isItemDugUp = Terrain_Pickaxe_OverwriteTiles(ptr);
+    s32 dx, dy;
+    u32 n;
     u32 pos = sMiningUiState->cursorX + (sMiningUiState->cursorY - 2) * MINING_WALL_WIDTH;
 
-    if (!isItemDugUp)
+    if (sMiningUiState->itemMap[pos] == ITEM_STATE_TILE_DUG_UP)
+        return;
+
+    for (dy = -1; dy <= 1; dy++)
     {
-        // Corners
-        // We have to add '2' to '7' and '0', because the cursor spawns at Y position 2
-        if (sMiningUiState->cursorX != MINING_WALL_BORDER_X_RIGHT && sMiningUiState->cursorY != MINING_WALL_BORDER_Y_DOWN)
-            Terrain_UpdateLayerTileOnScreen(ptr, 1, 1);
-
-        if (sMiningUiState->cursorX != MINING_WALL_BORDER_X_LEFT && sMiningUiState->cursorY != MINING_WALL_BORDER_Y_DOWN)
-            Terrain_UpdateLayerTileOnScreen(ptr, -1, 1);
-
-        if (sMiningUiState->cursorX != MINING_WALL_BORDER_X_RIGHT && sMiningUiState->cursorY != MINING_WALL_BORDER_Y_UP)
-            Terrain_UpdateLayerTileOnScreen(ptr, 1, -1);
-
-        if (sMiningUiState->cursorX != MINING_WALL_BORDER_X_LEFT && sMiningUiState->cursorY != MINING_WALL_BORDER_Y_UP)
-            Terrain_UpdateLayerTileOnScreen(ptr, -1, -1);
-
-        if (sMiningUiState->layerMap[pos] != TERRAIN_LAYER_CLEARED)
-            Terrain_Pickaxe_OverwriteTiles(ptr);
+        if (dy == -1 && sMiningUiState->cursorY == MINING_WALL_BORDER_Y_UP)
+            continue;
+        if (dy == 1 && sMiningUiState->cursorY == MINING_WALL_BORDER_Y_DOWN)
+            continue;
+        for (dx = -1; dx <= 1; dx++)
+        {
+            if (dx == -1 && sMiningUiState->cursorX == MINING_WALL_BORDER_X_LEFT)
+                continue;
+            if (dx == 1 && sMiningUiState->cursorX == MINING_WALL_BORDER_X_RIGHT)
+                continue;
+            for (n = 0; n < FANROM_MINING_HAMMER_LAYERS; n++)
+                Terrain_UpdateLayerTileOnScreen(ptr, dx, dy);
+        }
     }
 }
 
