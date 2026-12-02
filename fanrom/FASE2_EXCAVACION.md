@@ -1,5 +1,7 @@
 # Fase 2 — Excavación: base vs. lineamientos
 
+**Estado: cerrada (1-dic-2026).** Probada en juego por César: minijuego, rocas que desaparecen, menús, mensajes, intercambios y decoración colocada en el cuarto. Lógica de intercambios cubierta por pruebas automáticas.
+
 Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantener R + Start → Utilities… → Mining Minigame.
 
 ## Ya coincide con el diseño

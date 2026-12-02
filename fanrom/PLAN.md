@@ -4,30 +4,30 @@ Regla general: avanzar por **rebanadas jugables**. Cada fase termina con una ROM
 
 ## Fase 0 — Preparación (1–2 semanas)
 - [ ] Decidir nombre del proyecto.
-- [ ] Resolver los puntos de la sección 8 de LINEAMIENTOS.md.
-- [ ] Crear una cuenta de GitHub (si no tienes) y un repositorio **privado**.
-- [ ] Hacer un fork de `rh-hideout/pokeemerald-expansion` y clonarlo dentro de `base/` (no usar "Download ZIP").
-- [ ] Instalar el entorno siguiendo el INSTALL.md oficial del repositorio para macOS.
+- [x] Resolver los puntos de la sección 8 de LINEAMIENTOS.md.
+- [x] Crear una cuenta de GitHub (si no tienes) y un repositorio **privado**.
+- [x] Repositorio privado `cesarncastillo98-cell/pokemon-fan-rom` con la base y su historial (se compila en Linux, no en la Mac Intel: Homebrew ya no la soporta).
+- [x] Entorno: se compila en Linux (Claude); en la Mac solo mGBA para jugar.
 - [ ] Instalar herramientas: mGBA (emulador), Porymap (editor de mapas), Poryscript (scripts).
-- [ ] Compilar la base sin cambios y confirmar que arranca en mGBA.
+- [x] Compilar la base sin cambios y confirmar que arranca en mGBA.
 
 ## Fase 1 — Núcleo de reglas (2–4 semanas)
 Cambios de configuración y código pequeño sobre Hoenn, sin mapas nuevos:
-- [ ] Shiny 1/1000.
-- [ ] Mecánicas Gen 4: división físico/especial, habilidades, objetos, movimientos.
-- [ ] Limitar la Pokédex a 493 especies.
-- [ ] Evoluciones por intercambio → por nivel.
-- [ ] Experiencia y dinero en todas las victorias (también salvajes).
-- [ ] Correr en interiores.
-- [ ] Reloj al abrir el menú.
+- [x] Shiny 1/1000.
+- [x] Mecánicas Gen 4: división físico/especial, habilidades, objetos, movimientos.
+- [x] Limitar la Pokédex a 493 especies.
+- [x] Evoluciones por intercambio → por nivel.
+- [x] Experiencia y dinero en todas las victorias (también salvajes).
+- [x] Correr en interiores.
+- [x] Reloj al abrir el menú.
 **Entregable:** Esmeralda con reglas Gen 4.
 
-## Fase 2 — Prototipo de excavación (3–6 semanas)
+## Fase 2 — Prototipo de excavación ✅ cerrada el 1-dic-2026 (ver FASE2_EXCAVACION.md)
 Primer sistema nuevo, sirve como prueba de capacidad del proyecto:
-- [ ] Diseñar la pantalla de excavación adaptada a GBA (cursor + botones).
-- [ ] Programar cuadrícula, 6 capas, pico/martillo y medidor de grieta.
-- [ ] Tabla de objetos enterrados.
-- [ ] Una cueva de prueba con 3 paredes.
+- [x] Diseñar la pantalla de excavación adaptada a GBA (cursor + botones).
+- [x] Programar cuadrícula, 6 capas, pico/martillo y medidor de grieta.
+- [x] Tabla de objetos enterrados.
+- [x] Una cueva de prueba con 3 paredes.
 **Entregable:** minijuego jugable de punta a punta.
 
 ## Fase 3 — Diseño en papel (en paralelo, 2–4 semanas)
