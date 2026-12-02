@@ -833,7 +833,8 @@ const struct Tileset gTileset_UnionRoom =
     .callback = NULL,
 };
 
-#else
+#endif // !IS_FRLG
+#if IS_FRLG || FANROM_INCLUDE_KANTO  // fan-rom: tilesets de Kanto también en la ROM de Hoenn
 
 // FRLG tilesets
 const struct Tileset gTileset_BuildingFrlg =

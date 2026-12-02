@@ -22,4 +22,7 @@
 #define FANROM_MINING_CHANCE_UNCOMMON   30
 #define FANROM_MINING_CHANCE_RARE       12
 
+// Prueba: incluir tilesets y mapas de Kanto (FRLG) en la ROM de Hoenn.
+#define FANROM_INCLUDE_KANTO          TRUE
+
 #endif // GUARD_CONFIG_FANROM_H
