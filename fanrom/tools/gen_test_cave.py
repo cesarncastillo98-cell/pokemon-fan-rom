@@ -70,57 +70,81 @@ for C, c, stone in stones:
 	goto {P}_ShardForStone
 ''')
 w(f'''{P}_ShardForStone::
-	checkitem VAR_0x8005, 3
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardNotEnough
-	checkitemspace VAR_0x8006, 1
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardBagFull
-	removeitem VAR_0x8005, 3
-	msgbox {M}_Text_ShardDeal, MSGBOX_DEFAULT
-	giveitem VAR_0x8006
-	goto {P}_ShardBye
+	call {P}_CoreShardForStone
+	goto_if_eq VAR_RESULT, 1, {P}_ShardNotEnough
+	goto_if_eq VAR_RESULT, 2, {P}_ShardBagFull
+	goto {P}_ShardReceived
 
 {P}_ShardTM::
-	goto_if_unset FLAG_UNUSED_0x021, {P}_ShardTMCheck
-	goto_if_unset FLAG_UNUSED_0x022, {P}_ShardTMCheck
-	goto_if_unset FLAG_UNUSED_0x023, {P}_ShardTMCheck
+	call {P}_CoreShardTM
+	goto_if_eq VAR_RESULT, 1, {P}_ShardNotEnough
+	goto_if_eq VAR_RESULT, 2, {P}_ShardBagFull
+	goto_if_eq VAR_RESULT, 3, {P}_ShardNoMoreTMs
+	goto {P}_ShardReceived
+
+@ ---- Lógica sin mensajes (se prueba en test/fanrom_scripts.c) ----
+@ Entrada: VAR_0x8005 = Fragmento, VAR_0x8006 = piedra.
+@ Salida VAR_RESULT: 0 = hecho, 1 = faltan Fragmentos, 2 = mochila llena.
+{P}_CoreShardForStone::
+	checkitem VAR_0x8005, 3
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet1
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet2
+	removeitem VAR_0x8005, 3
+	additem VAR_0x8006, 1
+	setvar VAR_RESULT, 0
+	return
+
+@ Salida VAR_RESULT: 0 = hecho (VAR_0x8006 = MT entregada), 1 = faltan Fragmentos, 2 = mochila llena, 3 = ya no hay MTs.
+{P}_CoreShardTM::
+	goto_if_unset FLAG_UNUSED_0x021, {P}_CoreShardTM_Check
+	goto_if_unset FLAG_UNUSED_0x022, {P}_CoreShardTM_Check
+	goto_if_unset FLAG_UNUSED_0x023, {P}_CoreShardTM_Check
+	setvar VAR_RESULT, 3
+	return
+{P}_CoreShardTM_Check::
+''' + ''.join(f'''	checkitem ITEM_{C}_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet1
+''' for C, _, _ in stones) + f'''	setvar VAR_0x8006, ITEM_TM_EARTHQUAKE
+	goto_if_set FLAG_UNUSED_0x022, {P}_CoreShardTM_Give
+	setvar VAR_0x8006, ITEM_TM_ROCK_SLIDE
+	goto_if_set FLAG_UNUSED_0x021, {P}_CoreShardTM_Give
+	setvar VAR_0x8006, ITEM_TM_STEALTH_ROCK
+{P}_CoreShardTM_Give::
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet2
+''' + ''.join(f'\tremoveitem ITEM_{C}_SHARD, 1\n' for C, _, _ in stones) + f'''	additem VAR_0x8006, 1
+	call_if_set FLAG_UNUSED_0x022, {P}_CoreSetTM3
+	call_if_set FLAG_UNUSED_0x021, {P}_CoreSetTM2
+	setflag FLAG_UNUSED_0x021
+	setvar VAR_RESULT, 0
+	return
+{P}_CoreSetTM3::
+	setflag FLAG_UNUSED_0x023
+	return
+{P}_CoreSetTM2::
+	setflag FLAG_UNUSED_0x022
+	return
+
+{P}_CoreRet1::
+	setvar VAR_RESULT, 1
+	return
+{P}_CoreRet2::
+	setvar VAR_RESULT, 2
+	return
+
+{P}_ShardReceived::
+	bufferitemname STR_VAR_1, VAR_0x8006
+	msgbox {M}_Text_ShardDeal, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message {M}_Text_ReceivedItem
+	waitmessage
+	waitfanfare
+	goto {P}_ShardBye
+
+{P}_ShardNoMoreTMs::
 	msgbox {M}_Text_ShardNoMoreTMs, MSGBOX_DEFAULT
 	goto {P}_ShardBye
-
-{P}_ShardTMCheck::
-''' + ''.join(f'''	checkitem ITEM_{C}_SHARD, 1
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardNotEnough
-''' for C, _, _ in stones) + f'''	goto_if_unset FLAG_UNUSED_0x021, {P}_ShardTM1
-	goto_if_unset FLAG_UNUSED_0x022, {P}_ShardTM2
-	goto {P}_ShardTM3
-
-{P}_ShardTM1::
-	setvar VAR_0x8006, ITEM_TM_STEALTH_ROCK
-	call {P}_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardBagFull
-	setflag FLAG_UNUSED_0x021
-	goto {P}_ShardBye
-{P}_ShardTM2::
-	setvar VAR_0x8006, ITEM_TM_ROCK_SLIDE
-	call {P}_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardBagFull
-	setflag FLAG_UNUSED_0x022
-	goto {P}_ShardBye
-{P}_ShardTM3::
-	setvar VAR_0x8006, ITEM_TM_EARTHQUAKE
-	call {P}_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, {P}_ShardBagFull
-	setflag FLAG_UNUSED_0x023
-	goto {P}_ShardBye
-
-@ Entrega la MT de VAR_0x8006 a cambio de 1 Fragmento de cada color. VAR_RESULT = FALSE si la mochila está llena.
-{P}_ShardGiveTM::
-	checkitemspace VAR_0x8006, 1
-	goto_if_eq VAR_RESULT, FALSE, {P}_Return
-''' + ''.join(f'\tremoveitem ITEM_{C}_SHARD, 1\n' for C, _, _ in stones) + f'''	msgbox {M}_Text_ShardDeal, MSGBOX_DEFAULT
-	giveitem VAR_0x8006
-	setvar VAR_RESULT, TRUE
-{P}_Return::
-	return
 
 {P}_ShardNotEnough::
 	msgbox {M}_Text_ShardNotEnough, MSGBOX_DEFAULT
@@ -162,24 +186,45 @@ for c in colors:
 	goto {P}_SphereTrade
 ''')
 w(f'''{P}_SphereTrade::
-	checkitem VAR_0x8005, VAR_0x8006
-	goto_if_eq VAR_RESULT, FALSE, {P}_SphereNotEnough
-	checkdecorspace VAR_0x8007
-	goto_if_eq VAR_RESULT, FALSE, {P}_SphereNoSpace
-	removeitem VAR_0x8005, VAR_0x8006
-	msgbox {M}_Text_SphereDeal, MSGBOX_DEFAULT
-	givedecoration VAR_0x8007
-	goto {P}_SphereBye
+	call {P}_CoreSphereTrade
+	goto {P}_SphereResult
 
 {P}_SphereGlitter::
-''' + ''.join(f'''	checkitem ITEM_{c.upper()}_SPHERE, 5
-	goto_if_eq VAR_RESULT, FALSE, {P}_SphereNotEnough
-''' for c in colors) + f'''	setvar VAR_0x8007, DECOR_GLITTER_MAT
-	checkdecorspace VAR_0x8007
-	goto_if_eq VAR_RESULT, FALSE, {P}_SphereNoSpace
-''' + ''.join(f'\tremoveitem ITEM_{c.upper()}_SPHERE, 5\n' for c in colors) + f'''	msgbox {M}_Text_SphereDeal, MSGBOX_DEFAULT
-	givedecoration VAR_0x8007
+	call {P}_CoreGlitterMat
+{P}_SphereResult::
+	goto_if_eq VAR_RESULT, 1, {P}_SphereNotEnough
+	goto_if_eq VAR_RESULT, 2, {P}_SphereNoSpace
+	bufferdecorationname STR_VAR_1, VAR_0x8007
+	msgbox {M}_Text_SphereDeal, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message {M}_Text_ReceivedDecor
+	waitmessage
+	waitfanfare
 	goto {P}_SphereBye
+
+@ ---- Lógica sin mensajes (se prueba en test/fanrom_scripts.c) ----
+@ Entrada: VAR_0x8005 = Esfera, VAR_0x8006 = costo, VAR_0x8007 = decoración.
+@ Salida VAR_RESULT: 0 = hecho, 1 = faltan Esferas, 2 = sin espacio para decoraciones.
+{P}_CoreSphereTrade::
+	checkitem VAR_0x8005, VAR_0x8006
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet1
+	checkdecorspace VAR_0x8007
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet2
+	removeitem VAR_0x8005, VAR_0x8006
+	adddecoration VAR_0x8007
+	setvar VAR_RESULT, 0
+	return
+
+@ 5 Esferas de cada color -> Glitter Mat (VAR_0x8007). Misma salida que la anterior.
+{P}_CoreGlitterMat::
+	setvar VAR_0x8007, DECOR_GLITTER_MAT
+''' + ''.join(f'''	checkitem ITEM_{c.upper()}_SPHERE, 5
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet1
+''' for c in colors) + f'''	checkdecorspace VAR_0x8007
+	goto_if_eq VAR_RESULT, FALSE, {P}_CoreRet2
+''' + ''.join(f'\tremoveitem ITEM_{c.upper()}_SPHERE, 5\n' for c in colors) + f'''	adddecoration VAR_0x8007
+	setvar VAR_RESULT, 0
+	return
 
 {P}_SphereNotEnough::
 	msgbox {M}_Text_SphereNotEnough, MSGBOX_DEFAULT
@@ -205,6 +250,8 @@ T = {
     'SphereNotEnough': "You don't have enough SPHERES\\nfor that.",
     'DecorFull': "Your decoration storage is full.",
     'SphereBye': "Dig up more SPHERES and come back!",
+    'ReceivedItem': "{PLAYER} received {STR_VAR_1}!",
+    'ReceivedDecor': "{PLAYER} received {STR_VAR_1}!\\nIt was sent to the PC.",
 }
 for k, v in T.items():
     w(f'{M}_Text_{k}:\n\t.string "{v}$"\n')

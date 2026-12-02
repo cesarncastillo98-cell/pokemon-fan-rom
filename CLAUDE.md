@@ -29,7 +29,7 @@ Fan ROM no comercial de Pokémon construida sobre **pokeemerald-expansion** (RHH
 - Mapa de prueba `MAP_FANROM_TEST_CAVE` con paredes de excavación y NPCs de intercambio (`fanrom/tools/gen_test_cave.py`). Acceso: menú de depuración → warp.
 
 ## Pruebas
-- Pruebas propias: `test/fanrom.c` y `test/battle/fanrom_money.c`. Ejecutar `make check TESTS="fan-rom"`.
+- Pruebas propias: `test/fanrom.c`, `test/fanrom_scripts.c` (lógica de los NPCs de intercambio: rutinas `Core*` sin mensajes) y `test/battle/fanrom_money.c`. 13 pruebas (1-dic-2026). Ejecutar `make check TESTS="fan-rom"`.
 - Suite completa (30-nov-2026): 5662 PASS, 1 FAIL esperado (`test/save.c` "SaveBlock1 is backwards compatible": el tamaño del guardado cambia al desactivar generaciones; partidas de la base original no son compatibles).
 - El entorno de pruebas reactiva todas las especies (`include/config/test.h`).
 - Slowpoke: el orden de evoluciones se cambió para que Slowking (Roca del Rey) tenga prioridad sobre Slowbro.

@@ -72,67 +72,91 @@ FanromTestCave_EventScript_ShardGreen::
 	goto FanromTestCave_EventScript_ShardForStone
 
 FanromTestCave_EventScript_ShardForStone::
-	checkitem VAR_0x8005, 3
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardNotEnough
-	checkitemspace VAR_0x8006, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardBagFull
-	removeitem VAR_0x8005, 3
-	msgbox FanromTestCave_Text_ShardDeal, MSGBOX_DEFAULT
-	giveitem VAR_0x8006
-	goto FanromTestCave_EventScript_ShardBye
+	call FanromTestCave_EventScript_CoreShardForStone
+	goto_if_eq VAR_RESULT, 1, FanromTestCave_EventScript_ShardNotEnough
+	goto_if_eq VAR_RESULT, 2, FanromTestCave_EventScript_ShardBagFull
+	goto FanromTestCave_EventScript_ShardReceived
 
 FanromTestCave_EventScript_ShardTM::
-	goto_if_unset FLAG_UNUSED_0x021, FanromTestCave_EventScript_ShardTMCheck
-	goto_if_unset FLAG_UNUSED_0x022, FanromTestCave_EventScript_ShardTMCheck
-	goto_if_unset FLAG_UNUSED_0x023, FanromTestCave_EventScript_ShardTMCheck
-	msgbox FanromTestCave_Text_ShardNoMoreTMs, MSGBOX_DEFAULT
-	goto FanromTestCave_EventScript_ShardBye
+	call FanromTestCave_EventScript_CoreShardTM
+	goto_if_eq VAR_RESULT, 1, FanromTestCave_EventScript_ShardNotEnough
+	goto_if_eq VAR_RESULT, 2, FanromTestCave_EventScript_ShardBagFull
+	goto_if_eq VAR_RESULT, 3, FanromTestCave_EventScript_ShardNoMoreTMs
+	goto FanromTestCave_EventScript_ShardReceived
 
-FanromTestCave_EventScript_ShardTMCheck::
-	checkitem ITEM_RED_SHARD, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardNotEnough
-	checkitem ITEM_BLUE_SHARD, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardNotEnough
-	checkitem ITEM_YELLOW_SHARD, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardNotEnough
-	checkitem ITEM_GREEN_SHARD, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardNotEnough
-	goto_if_unset FLAG_UNUSED_0x021, FanromTestCave_EventScript_ShardTM1
-	goto_if_unset FLAG_UNUSED_0x022, FanromTestCave_EventScript_ShardTM2
-	goto FanromTestCave_EventScript_ShardTM3
-
-FanromTestCave_EventScript_ShardTM1::
-	setvar VAR_0x8006, ITEM_TM_STEALTH_ROCK
-	call FanromTestCave_EventScript_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardBagFull
-	setflag FLAG_UNUSED_0x021
-	goto FanromTestCave_EventScript_ShardBye
-FanromTestCave_EventScript_ShardTM2::
-	setvar VAR_0x8006, ITEM_TM_ROCK_SLIDE
-	call FanromTestCave_EventScript_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardBagFull
-	setflag FLAG_UNUSED_0x022
-	goto FanromTestCave_EventScript_ShardBye
-FanromTestCave_EventScript_ShardTM3::
-	setvar VAR_0x8006, ITEM_TM_EARTHQUAKE
-	call FanromTestCave_EventScript_ShardGiveTM
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_ShardBagFull
-	setflag FLAG_UNUSED_0x023
-	goto FanromTestCave_EventScript_ShardBye
-
-@ Entrega la MT de VAR_0x8006 a cambio de 1 Fragmento de cada color. VAR_RESULT = FALSE si la mochila está llena.
-FanromTestCave_EventScript_ShardGiveTM::
+@ ---- Lógica sin mensajes (se prueba en test/fanrom_scripts.c) ----
+@ Entrada: VAR_0x8005 = Fragmento, VAR_0x8006 = piedra.
+@ Salida VAR_RESULT: 0 = hecho, 1 = faltan Fragmentos, 2 = mochila llena.
+FanromTestCave_EventScript_CoreShardForStone::
+	checkitem VAR_0x8005, 3
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
 	checkitemspace VAR_0x8006, 1
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_Return
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet2
+	removeitem VAR_0x8005, 3
+	additem VAR_0x8006, 1
+	setvar VAR_RESULT, 0
+	return
+
+@ Salida VAR_RESULT: 0 = hecho (VAR_0x8006 = MT entregada), 1 = faltan Fragmentos, 2 = mochila llena, 3 = ya no hay MTs.
+FanromTestCave_EventScript_CoreShardTM::
+	goto_if_unset FLAG_UNUSED_0x021, FanromTestCave_EventScript_CoreShardTM_Check
+	goto_if_unset FLAG_UNUSED_0x022, FanromTestCave_EventScript_CoreShardTM_Check
+	goto_if_unset FLAG_UNUSED_0x023, FanromTestCave_EventScript_CoreShardTM_Check
+	setvar VAR_RESULT, 3
+	return
+FanromTestCave_EventScript_CoreShardTM_Check::
+	checkitem ITEM_RED_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_BLUE_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_YELLOW_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_GREEN_SHARD, 1
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	setvar VAR_0x8006, ITEM_TM_EARTHQUAKE
+	goto_if_set FLAG_UNUSED_0x022, FanromTestCave_EventScript_CoreShardTM_Give
+	setvar VAR_0x8006, ITEM_TM_ROCK_SLIDE
+	goto_if_set FLAG_UNUSED_0x021, FanromTestCave_EventScript_CoreShardTM_Give
+	setvar VAR_0x8006, ITEM_TM_STEALTH_ROCK
+FanromTestCave_EventScript_CoreShardTM_Give::
+	checkitemspace VAR_0x8006, 1
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet2
 	removeitem ITEM_RED_SHARD, 1
 	removeitem ITEM_BLUE_SHARD, 1
 	removeitem ITEM_YELLOW_SHARD, 1
 	removeitem ITEM_GREEN_SHARD, 1
-	msgbox FanromTestCave_Text_ShardDeal, MSGBOX_DEFAULT
-	giveitem VAR_0x8006
-	setvar VAR_RESULT, TRUE
-FanromTestCave_EventScript_Return::
+	additem VAR_0x8006, 1
+	call_if_set FLAG_UNUSED_0x022, FanromTestCave_EventScript_CoreSetTM3
+	call_if_set FLAG_UNUSED_0x021, FanromTestCave_EventScript_CoreSetTM2
+	setflag FLAG_UNUSED_0x021
+	setvar VAR_RESULT, 0
 	return
+FanromTestCave_EventScript_CoreSetTM3::
+	setflag FLAG_UNUSED_0x023
+	return
+FanromTestCave_EventScript_CoreSetTM2::
+	setflag FLAG_UNUSED_0x022
+	return
+
+FanromTestCave_EventScript_CoreRet1::
+	setvar VAR_RESULT, 1
+	return
+FanromTestCave_EventScript_CoreRet2::
+	setvar VAR_RESULT, 2
+	return
+
+FanromTestCave_EventScript_ShardReceived::
+	bufferitemname STR_VAR_1, VAR_0x8006
+	msgbox FanromTestCave_Text_ShardDeal, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message FanromTestCave_Text_ReceivedItem
+	waitmessage
+	waitfanfare
+	goto FanromTestCave_EventScript_ShardBye
+
+FanromTestCave_EventScript_ShardNoMoreTMs::
+	msgbox FanromTestCave_Text_ShardNoMoreTMs, MSGBOX_DEFAULT
+	goto FanromTestCave_EventScript_ShardBye
 
 FanromTestCave_EventScript_ShardNotEnough::
 	msgbox FanromTestCave_Text_ShardNotEnough, MSGBOX_DEFAULT
@@ -302,34 +326,55 @@ FanromTestCave_EventScript_OfferYellow4::
 	goto FanromTestCave_EventScript_SphereTrade
 
 FanromTestCave_EventScript_SphereTrade::
-	checkitem VAR_0x8005, VAR_0x8006
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNotEnough
-	checkdecorspace VAR_0x8007
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNoSpace
-	removeitem VAR_0x8005, VAR_0x8006
-	msgbox FanromTestCave_Text_SphereDeal, MSGBOX_DEFAULT
-	givedecoration VAR_0x8007
-	goto FanromTestCave_EventScript_SphereBye
+	call FanromTestCave_EventScript_CoreSphereTrade
+	goto FanromTestCave_EventScript_SphereResult
 
 FanromTestCave_EventScript_SphereGlitter::
-	checkitem ITEM_RED_SPHERE, 5
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNotEnough
-	checkitem ITEM_BLUE_SPHERE, 5
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNotEnough
-	checkitem ITEM_GREEN_SPHERE, 5
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNotEnough
-	checkitem ITEM_YELLOW_SPHERE, 5
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNotEnough
-	setvar VAR_0x8007, DECOR_GLITTER_MAT
+	call FanromTestCave_EventScript_CoreGlitterMat
+FanromTestCave_EventScript_SphereResult::
+	goto_if_eq VAR_RESULT, 1, FanromTestCave_EventScript_SphereNotEnough
+	goto_if_eq VAR_RESULT, 2, FanromTestCave_EventScript_SphereNoSpace
+	bufferdecorationname STR_VAR_1, VAR_0x8007
+	msgbox FanromTestCave_Text_SphereDeal, MSGBOX_DEFAULT
+	playfanfare MUS_OBTAIN_ITEM
+	message FanromTestCave_Text_ReceivedDecor
+	waitmessage
+	waitfanfare
+	goto FanromTestCave_EventScript_SphereBye
+
+@ ---- Lógica sin mensajes (se prueba en test/fanrom_scripts.c) ----
+@ Entrada: VAR_0x8005 = Esfera, VAR_0x8006 = costo, VAR_0x8007 = decoración.
+@ Salida VAR_RESULT: 0 = hecho, 1 = faltan Esferas, 2 = sin espacio para decoraciones.
+FanromTestCave_EventScript_CoreSphereTrade::
+	checkitem VAR_0x8005, VAR_0x8006
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
 	checkdecorspace VAR_0x8007
-	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_SphereNoSpace
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet2
+	removeitem VAR_0x8005, VAR_0x8006
+	adddecoration VAR_0x8007
+	setvar VAR_RESULT, 0
+	return
+
+@ 5 Esferas de cada color -> Glitter Mat (VAR_0x8007). Misma salida que la anterior.
+FanromTestCave_EventScript_CoreGlitterMat::
+	setvar VAR_0x8007, DECOR_GLITTER_MAT
+	checkitem ITEM_RED_SPHERE, 5
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_BLUE_SPHERE, 5
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_GREEN_SPHERE, 5
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkitem ITEM_YELLOW_SPHERE, 5
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet1
+	checkdecorspace VAR_0x8007
+	goto_if_eq VAR_RESULT, FALSE, FanromTestCave_EventScript_CoreRet2
 	removeitem ITEM_RED_SPHERE, 5
 	removeitem ITEM_BLUE_SPHERE, 5
 	removeitem ITEM_GREEN_SPHERE, 5
 	removeitem ITEM_YELLOW_SPHERE, 5
-	msgbox FanromTestCave_Text_SphereDeal, MSGBOX_DEFAULT
-	givedecoration VAR_0x8007
-	goto FanromTestCave_EventScript_SphereBye
+	adddecoration VAR_0x8007
+	setvar VAR_RESULT, 0
+	return
 
 FanromTestCave_EventScript_SphereNotEnough::
 	msgbox FanromTestCave_Text_SphereNotEnough, MSGBOX_DEFAULT
@@ -376,6 +421,12 @@ FanromTestCave_Text_DecorFull:
 
 FanromTestCave_Text_SphereBye:
 	.string "Dig up more SPHERES and come back!$"
+
+FanromTestCave_Text_ReceivedItem:
+	.string "{PLAYER} received {STR_VAR_1}!$"
+
+FanromTestCave_Text_ReceivedDecor:
+	.string "{PLAYER} received {STR_VAR_1}!\nIt was sent to the PC.$"
 
 FanromTestCave_Text_OptRedShards:
 	.string "3 Red Shards$"
