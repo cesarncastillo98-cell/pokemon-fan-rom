@@ -27,7 +27,7 @@ mapj = {
     "requires_flash": False, "weather": "WEATHER_NONE", "map_type": "MAP_TYPE_UNDERGROUND",
     "allow_cycling": True, "allow_escaping": True, "allow_running": True, "show_map_name": True,
     "battle_scene": "MAP_BATTLE_SCENE_NORMAL", "connections": None, "object_events": objs,
-    "warp_events": [{"x": 7, "y": 3, "elevation": 3, "dest_map": "MAP_GRANITE_CAVE_1F", "dest_warp_id": "3"}],
+    "warp_events": [{"x": 7, "y": 3, "elevation": 3, "dest_map": "MAP_RUSTBORO_CITY", "dest_warp_id": "3"}],
     "coord_events": [], "bg_events": []}
 json.dump(mapj, open(f'{ROOT}/data/maps/{M}/map.json', 'w'), indent=2)
 
@@ -42,6 +42,7 @@ for i, (_, _, flag) in enumerate(walls, 1):
 	goto_if_eq VAR_RESULT, NO, {P}_WallEnd
 	setflag {flag}
 	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
 	special StartMining
 	releaseall
 	end

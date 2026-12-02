@@ -7,6 +7,7 @@ FanromTestCave_EventScript_Wall1::
 	goto_if_eq VAR_RESULT, NO, FanromTestCave_EventScript_WallEnd
 	setflag FLAG_TEMP_11
 	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
 	special StartMining
 	releaseall
 	end
@@ -17,6 +18,7 @@ FanromTestCave_EventScript_Wall2::
 	goto_if_eq VAR_RESULT, NO, FanromTestCave_EventScript_WallEnd
 	setflag FLAG_TEMP_12
 	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
 	special StartMining
 	releaseall
 	end
@@ -27,6 +29,7 @@ FanromTestCave_EventScript_Wall3::
 	goto_if_eq VAR_RESULT, NO, FanromTestCave_EventScript_WallEnd
 	setflag FLAG_TEMP_13
 	fadescreen FADE_TO_BLACK
+	removeobject VAR_LAST_TALKED
 	special StartMining
 	releaseall
 	end

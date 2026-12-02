@@ -36,7 +36,7 @@ Base: `src/mining_minigame.c` (pokeemerald-expansion). Acceso de prueba: mantene
   - Poco común 30 %: Piedra Dura, Piedra Eterna, Revivir, Bola Férrea, rocas de clima, Refleluz, Trozo Estrella.
   - Raro 12 %: 9 piedras evolutivas, Piedra Oval, Revivir Máximo, Piedra Espíritu, 7 fósiles.
   - Muy raro 3 %: 16 Tablas.
-- [x] Cueva de prueba `MAP_FANROM_TEST_CAVE` (grupo Dungeons, reutiliza el diseño de la cámara de Steven en Cueva Granito): 3 paredes (roca), Coleccionista de Fragmentos (Hiker) y Comerciante de Esferas (Expert F). Generada con `fanrom/tools/gen_test_cave.py`. Las paredes reaparecen al volver a entrar al mapa (solo para pruebas).
+- [x] Cueva de prueba `MAP_FANROM_TEST_CAVE` (grupo Dungeons, reutiliza el diseño de la cámara de Steven en Cueva Granito): 3 paredes (roca), Coleccionista de Fragmentos (Hiker) y Comerciante de Esferas (Expert F). Generada con `fanrom/tools/gen_test_cave.py`. Las paredes reaparecen al volver a entrar al mapa (solo para pruebas). La salida lleva al Centro Pokémon de Ciudad Férrica.
 - [ ] Marcar las paredes con un destello en vez de una roca.
 - [ ] Verificar el origen de los gráficos del minijuego de la base (regla: sin assets extraídos de juegos comerciales).
 - [x] Intercambios aprobados e implementados (de momento en la cueva de prueba):
